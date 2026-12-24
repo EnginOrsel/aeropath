@@ -8,7 +8,7 @@
 
 ## Proje Hakkında
 
-Sistem, İnsansız Hava Araçlarından (İHA) alınan yüksek çözünürlüklü ortomozaik (GeoTIFF) görüntülerini **SegFormer** , **"DeepLabV3+** ve **UNet++** gibi derin öğrenme mimarileriyle piksel düzeyinde analiz eder; elde edilen anlamsal maskeleri tarayıcı üzerinde çalışan topolojik bir **Vision Graph** motoruna dönüştürerek **A\*** ve **Dijkstra** algoritmaları üzerinden engellerden kaçınan (*obstacle-avoiding*) dinamik rotalar çizer.
+Sistem, İnsansız Hava Araçlarından (İHA) alınan yüksek çözünürlüklü ortomozaik (GeoTIFF) görüntülerini **SegFormer** , **DeepLabV3+** ve **UNet++** gibi derin öğrenme mimarileriyle piksel düzeyinde analiz eder; elde edilen anlamsal maskeleri tarayıcı üzerinde çalışan topolojik bir **Vision Graph** motoruna dönüştürerek **A\*** ve **Dijkstra** algoritmaları üzerinden engellerden kaçınan (*obstacle-avoiding*) dinamik rotalar çizer.
 
 ---
 
@@ -80,7 +80,7 @@ Literatürün öne çıkan 3 derin öğrenme segmentasyon mimarisi 1532 yama üz
 
 ## Rota Algoritmaları ve Vision Graph Motoru
 
-Semantik segmentasyon çıktısı static bir harita olmaktan çıkarılıp eyleme dönüştürülebilir (*actionable*) kararlara dönüştürülür:
+Semantik segmentasyon çıktısı statik bir harita olmaktan çıkarılıp eyleme dönüştürülebilir (*actionable*) kararlara dönüştürülür:
 
 1. **Maliyet Haritası (Cost Map)**: Tahmin maskeleri 4px grid ağı ile taranarak ampirik geçiş maliyetleri atanır:
    - **Sağlam Yol**: 1.0
@@ -93,26 +93,9 @@ Semantik segmentasyon çıktısı static bir harita olmaktan çıkarılıp eylem
 
 ---
 
-## Model Eğitimi 
+## Model Kodu ve Ağırlıklar
 
-- ### Ortam ve Bağımlılıkların Hazırlanması:
-  ```bash
-  pip install -r requirements.txt
-  ```
-
-- ### Model ve Hiperparametre Yapılandırması:
-  ml_core/config.py dosyasından eğitilmek istenen model mimarisi (MODEL_ARCH = "segformer" veya "unetplusplus"), yığın boyutu (BATCH_SIZE = 8) ve maksimum devir sayısı (EPOCHS = 100)         ayarlanır.
-
-- ### Eğitimin Başlatılması :
-  
-  ```bash
-  python ml_core/training/train.py
-  ```
-
-- ### Test Seti Değerlendirmesi:
-  ```bash
-  python ml_core/training/evaluate.py
-  ```
+Model eğitimi ve tahmin kodu (`ml_core/`) ile eğitilmiş ağırlıklar bu repoda yer almıyor, bu yüzden repo tek başına yapay zekâ tahmini üretmez. İncelemek isterseniz mail atmanız yeterli 📩
 
 ---
 
@@ -166,7 +149,7 @@ aeropath-master/
 │   ├── services/          
 │   └── utils/             
 │
-├── ml_core/               
+├── ml_core/               (bu repoda yok)
 │   ├── config.py          
 │   ├── model.py           
 │   ├── predict_tif.py     
