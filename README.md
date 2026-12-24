@@ -95,7 +95,7 @@ Semantik segmentasyon çıktısı statik bir harita olmaktan çıkarılıp eylem
 
 ## Model Kodu ve Ağırlıklar
 
-Model eğitimi ve tahmin kodu (`ml_core/`) ile eğitilmiş ağırlıklar bu repoda yer almıyor, bu yüzden repo tek başına yapay zekâ tahmini üretmez. İncelemek isterseniz mail atmanız yeterli 📩
+Model eğitimi ve tahmin kodu (`ml_core/`) ile eğitilmiş ağırlıklar bu repoda yer almıyor, bu yüzden repo tek başına yapay zekâ tahmini üretmez. İncelemek isterseniz mail atmanız yeterli.
 
 ---
 
